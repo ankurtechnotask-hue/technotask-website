@@ -13,7 +13,7 @@ const LAYERS = [
   ['convoze', 'Convoze', 'Audits every conversation automatically, whether a person or AI handled it.', ['100% audited, where manual sampling covers 3–5%', 'Sentiment and risk alerts']]
 ];
 const deck = $('#deck');
-deck.innerHTML = LAYERS.map((l, i) => `<button class="card" data-i="${i}" aria-haspopup="dialog"><img src="assets/card-${l[0]}.webp" alt=""><span>${l[1]}</span></button>`).join('');
+deck.innerHTML = LAYERS.map((l, i) => `<button class="card" data-i="${i}" aria-haspopup="dialog"><img fetchpriority="low" src="assets/card-${l[0]}.webp" alt=""><span>${l[1]}</span></button>`).join('');
 const cards = $$('.card'), labels = cards.map(c => $('span', c)), sheet = $('#sheet');
 deck.addEventListener('click', e => {
   const c = e.target.closest('.card'); if (!c) return;
