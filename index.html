@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI + Human customer experience | Technotask</title>
+<meta name="description" content="Technotask runs your customer experience with AI and people in one team: dialer, delivery centres, trained agents, AI voice and full quality auditing.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BDD1CA">
+<meta property="og:title" content="AI + Human. One customer experience.">
+<meta property="og:description" content="AI takes the routine calls. People take the ones that need a person. Technotask runs both.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/Inter-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Technotask home"><img src="assets/technotask-logo.webp" alt="Technotask" width="2000" height="419"></a>
+  <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+  <nav class="pill links" aria-label="Main"><a href="#platform">Platform</a><a href="#results">Results</a></nav>
+  <a class="pill talk" href="#contact">Talk to us</a>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Full menu">
+    <a href="#top">Home</a><a href="#results">Results</a><a href="#platform">Platform</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="menu-side">
+    <a href="https://career.technotaskglobal.com/">Careers</a>
+    <a href="https://technotaskglobal.com/blog.html">Blog</a>
+    <a href="https://www.linkedin.com/company/technotaskglobal/">LinkedIn</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-pin">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="orb" aria-hidden="true"></div>
+      <h1><span class="ln"><span>AI + Human.</span></span><span class="ln"><span><em>One</em> customer experience.</span></span></h1>
+      <div class="hand human" id="hHuman"><img src="assets/hand-human.webp" alt="A human hand reaching out"></div>
+      <div class="hand robot" id="hRobot"><img src="assets/hand-robot.webp" alt="A robotic hand reaching back"></div>
+      <p class="intro">AI takes the routine calls. People take the ones that need a person. We run both.</p>
+      <ul class="chips"><li>AI</li><li>People</li><li>Quality</li></ul>
+    </div>
+  </section>
+
+  <section class="tunnel" id="tunnel" aria-label="AI and human">
+    <div class="tunnel-pin">
+      <canvas id="warp" aria-hidden="true"></canvas>
+      <p class="word" id="wAI">AI</p>
+      <p class="word" id="wHuman">HUMAN</p>
+      <p class="tunnel-copy">Every layer was built by us and runs on our own floor before it reaches yours.</p>
+    </div>
+  </section>
+
+  <section class="numbers" id="results">
+    <h2 class="vh">Results</h2>
+    <div class="row"><div><strong data-roll="100%">100%</strong><p>of conversations audited</p></div><div class="track" aria-hidden="true"><div class="tog a"><i></i></div></div></div>
+    <div class="row"><div><strong data-roll="43%">43%</strong><p>faster response handling for a fashion e‑commerce brand</p></div><div class="track" aria-hidden="true"><div class="tog b"><i></i></div></div></div>
+    <div class="row"><div><strong data-roll="5,500+">5,500+</strong><p>CX professionals</p></div><div class="track" aria-hidden="true"><div class="tog c"><i></i></div></div></div>
+  </section>
+
+  <section class="layers" id="platform">
+    <div class="layers-pin">
+      <h2>Five layers. <em>One partner.</em></h2>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="deck" id="deck"></div>
+      <p class="award">Winner, nasscom BPM Excellence Awards 2026</p>
+    </div>
+  </section>
+
+  <section class="ticker" id="ticker">
+    <div class="ticker-pin"><h2 id="line">AI where it’s fast. Human where it matters.</h2></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Tell us what your customers need.</h2>
+      <p>Take one layer or all five. Start with people, add AI when the results support it.</p>
+      <p class="direct"><a href="mailto:info@technotask.co.in">info@technotask.co.in</a><a href="tel:+971508773115">+971 50 877 3115</a></p>
+    </div>
+    <form id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label>What do you need help with?<textarea name="need" rows="3" required></textarea></label>
+      <button type="submit">Talk to us</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <footer><span>© 2026 Technotask</span><span><a href="https://technotaskglobal.com/privacy-policy.html">Privacy policy</a><a href="https://technotaskglobal.com/grievance-redressal-policy.html">Grievance redressal</a></span></footer>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sTitle">
+  <button class="close" id="sClose" aria-label="Close">Close</button>
+  <img id="sImg" alt=""><div><h3 id="sTitle"></h3><p id="sText"></p><ul id="sFacts"></ul></div>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
