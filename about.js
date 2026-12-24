@@ -11,55 +11,90 @@ mBtn.onclick = () => setMenu(menu.hidden);
 menu.onclick = e => { if (e.target.closest('a')) setMenu(false); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); mBtn.focus(); } });
 
-/* the story: one dot is one person */
+/* places on the map of centres */
+const merc = a => Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360));
+const at = (lat, lon) => [648 + (lon + 17.5) * 4.39 - 640, 554 - 254 * merc(lat) - 95];
+const HOME = at(23.26, 77.41);
+
+/* the story: photos gather into a world map, then into two hands */
 const YEARS = [['2020', 15, '1 delivery centre'], ['2021', 1103, '5 delivery centres\n15 clients'], ['2022', 3200, '11 delivery centres\n25 clients'], ['2023', 4567, '13 delivery centres\n32 clients'], ['2024', 5200, '16+ delivery centres\n40 clients'], ['Today', 5500, '20+ delivery centres\n40+ clients']];
-const N = 5500, GA = Math.PI * (3 - Math.sqrt(5)), cv = $('#dots');
-const ux = new Float32Array(N), uy = new Float32Array(N), rt = new Float32Array(N), jit = new Float32Array(N), hx = new Float32Array(N), hy = new Float32Array(N);
-for (let i = 0; i < N; i++) { ux[i] = Math.cos(i * GA); uy[i] = Math.sin(i * GA); rt[i] = Math.sqrt(i + .5); jit[i] = Math.random(); }
-/* dots are drawn on the graphics card, with a plain canvas as fallback */
-const RGB = [[109, 190, 116], [95, 181, 148], [190, 235, 215], [255, 255, 255]], buf = new Float32Array(N * 5);
+const N = 5500, HERO = 15, FACES = 63, M = WORLD.length / 3, SN = SLOTS.length / 3, cv = $('#dots');
+const jit = Float32Array.from({ length: M }, Math.random), buf = new Float32Array(M * 5);
+const RGB = [[109, 190, 116], [95, 181, 148], [190, 235, 215], [234, 235, 227]];
+/* photos are drawn on the graphics card, with a plain canvas as fallback */
+const vec = c => `vec3(${c.map(v => (v / 255).toFixed(3))})`, sheet = new Image(); let sheetOn = false;
 const gl = cv.getContext('webgl', { alpha: true, antialias: false }); let cx, uSize;
 if (gl) {
-  const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec4 a;attribute float k;uniform vec2 u;varying vec4 c;varying float z;
-    void main(){gl_Position=vec4(a.x/u.x*2.-1.,1.-a.y/u.y*2.,0,1);z=a.z+1.;gl_PointSize=z;vec3 q=k<.5?vec3(${RGB[0].map(v => (v / 255).toFixed(3))}):k<1.5?vec3(${RGB[1].map(v => (v / 255).toFixed(3))}):k<2.5?vec3(${RGB[2].map(v => (v / 255).toFixed(3))}):vec3(1.);c=vec4(q,a.w);}`));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec4 c;varying float z;void main(){float d=length(gl_PointCoord-.5)*z;float o=c.a*clamp(z*.5-d,0.,1.);gl_FragColor=vec4(c.rgb*o,o);}`));
-  gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
-  const a = gl.getAttribLocation(pr, 'a'), k = gl.getAttribLocation(pr, 'k'); gl.enableVertexAttribArray(a); gl.enableVertexAttribArray(k);
-  gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(k, 1, gl.FLOAT, false, 20, 16);
-  uSize = gl.getUniformLocation(pr, 'u'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const pr = gl.createProgram(), sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); };
+  sh(gl.VERTEX_SHADER, `attribute vec4 a;attribute float k;uniform vec2 u;varying vec4 c;varying float z;varying vec2 cell;
+    void main(){gl_Position=vec4(a.x/u.x*2.-1.,1.-a.y/u.y*2.,0,1);z=a.z+1.;gl_PointSize=z;float f=mod(k,64.),q=floor(k/64.+.001);cell=vec2(mod(f,8.),floor(f/8.+.01));
+    c=vec4(q<.5?${vec(RGB[0])}:q<1.5?${vec(RGB[1])}:q<2.5?${vec(RGB[2])}:${vec(RGB[3])},a.w);}`);
+  sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec4 c;varying float z;varying vec2 cell;uniform sampler2D s;
+    void main(){float d=length(gl_PointCoord-.5)*z;float o=c.a*clamp(z*.5-d,0.,1.);vec4 t=texture2D(s,(cell+clamp(gl_PointCoord,.01,.99))*.125);gl_FragColor=vec4(c.rgb*(1.-t.a)+t.rgb,1.)*o;}`);
+  gl.bindAttribLocation(pr, 0, 'a'); gl.bindAttribLocation(pr, 1, 'k'); gl.linkProgram(pr); gl.useProgram(pr); uSize = gl.getUniformLocation(pr, 'u');
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 16);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
 } else cx = cv.getContext('2d');
+sheet.onload = () => {
+  if (gl) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+  sheetOn = true; if (!still) born = performance.now(); else if (vw) drawPhotos(1, 0, 0, 0);
+};
+sheet.src = 'assets/about/faces-ai.webp';
 function paint(n) {
-  if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uSize, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * 5)); gl.drawArrays(gl.POINTS, 0, n); return; }
+  if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT); if (!n) return; gl.uniform2f(uSize, cv.width, cv.height); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * 5)); gl.drawArrays(gl.POINTS, 0, n); return; }
   cx.clearRect(0, 0, cv.width, cv.height);
-  for (let i = 0; i < n * 5; i += 5) { const s = buf[i + 2]; cx.globalAlpha = buf[i + 3]; cx.fillStyle = `rgb(${RGB[buf[i + 4]]})`; if (s < 5) cx.fillRect(buf[i] - s / 2, buf[i + 1] - s / 2, s, s); else { cx.beginPath(); cx.arc(buf[i], buf[i + 1], s / 2, 0, 7); cx.fill(); } }
+  for (let i = 0; i < n * 5; i += 5) {
+    const x = buf[i], y = buf[i + 1], s = buf[i + 2], f = buf[i + 4] % 64; if (s < .5) continue;
+    cx.save(); cx.globalAlpha = buf[i + 3]; cx.fillStyle = `rgb(${RGB[buf[i + 4] >> 6]})`; cx.beginPath(); cx.arc(x, y, s / 2, 0, 7); cx.fill();
+    if (s > 8) { cx.clip(); cx.drawImage(sheet, f % 8 * 256, (f >> 3) * 256, 256, 256, x - s / 2, y - s / 2, s, s); } cx.restore();
+  }
 }
+/* where the 15 photos sit at the start: x, y (share of screen), size (share of height), strength */
+const WIDE = [[.09, .27, .155, 1], [.235, .2, .075, .6], [.215, .47, .115, 1], [.07, .56, .085, .55], [.33, .66, .15, 1], [.18, .73, .1, 1], [.44, .83, .09, .6], [.5, .57, .115, 1], [.585, .82, .13, 1], [.665, .6, .085, .55], [.785, .47, .1, 1], [.765, .77, .145, 1], [.91, .27, .155, 1], [.775, .2, .07, .6], [.92, .62, .11, 1]];
+const TALL = [[.2, .4, .105, 1], [.5, .37, .068, .6], [.8, .41, .115, 1], [.38, .49, .072, 1], [.61, .485, .085, 1], [.13, .54, .062, .55], [.88, .555, .068, .6], [.27, .615, .115, 1], [.52, .585, .068, 1], [.74, .645, .1, 1], [.09, .695, .056, .6], [.47, .7, .082, 1], [.91, .74, .06, .55], [.24, .765, .078, 1], [.67, .77, .09, 1]];
+/* the same 15 after the page turns dark, kept clear of the year on the left */
+const WAIT = [[.5, .18, .111], [.633, .17, .102], [.726, .22, .1], [.934, .2, .091], [.597, .355, .1], [.816, .378, .109], [.458, .44, .111], [.715, .506, .089], [.93, .47, .089], [.564, .618, .089], [.82, .672, .111], [.451, .75, .111], [.569, .76, .091], [.688, .735, .1], [.927, .755, .102]];
+const REST = (() => { const free = WAIT.slice(); return WIDE.map(o => { let b = 0, m = 9; free.forEach((f, j) => { const d = Math.hypot((f[0] - o[0]) * 1.6, f[1] - o[1]); if (d < m) { m = d; b = j; } }); return free.splice(b, 1)[0]; }); })();
 let vw, vh, small, dpr, box = {}, born = 0;
-function countAt(p) { const q = span(p, .15, .7) * 5, i = Math.min(4, q | 0); return [lerp(YEARS[i][1], YEARS[i + 1][1], ease(span(q - i, .4, .95))), q - i > .67 ? i + 1 : i, q / 5]; }
-function drawDots(p, now, mx, my) {
-  const [count] = countAt(p), g = ease(span(p, .06, .15)), m = span(p, .73, .93), turn = now / 16000 + p * 2.2;
-  const R = small ? vw * .43 : Math.min(vh * .39, vw * .27), c0 = Math.min(vh * (small ? .046 : .056), 60), c1 = R / Math.sqrt(N);
-  const ox = lerp(vw / 2, small ? vw / 2 : vw * .68, g), oy = lerp(vh * (small ? .6 : .7), vh * (small ? .62 : .48), g), c = lerp(c0, c1, g);
-  const d0 = Math.min(vh * .034, 32), dN = Math.max(small ? 1.7 : 2.2, c1 * .82), dH = small ? 2 : Math.max(2.4, vw / 560);
-  const cos = Math.cos(turn), sin = Math.sin(turn), n = Math.min(N, Math.ceil(count)); let q = 0;
-  for (let i = 0; i < n; i++) {
-    let a = 1, r = rt[i] * c, s = lerp(i < 15 ? d0 : 0, i < 15 ? dN * 1.7 : dN, g);
-    if (i < 15) { const b = still ? 1 : out(clamp((now - born - 500 - i * 95) / 700)); if (!b) continue; s *= b; r *= lerp(.6, 1, b); }
-    else { const e = clamp((count - i) / 260); if (count < N) { a = e; r *= lerp(1.5, 1, out(e)); } }
-    let x = ox + (ux[i] * cos - uy[i] * sin) * r, y = oy + (ux[i] * sin + uy[i] * cos) * r;
-    if (m) {
-      const t = ease(clamp(m * 1.6 - jit[i] * .6)), left = hx[i] < vw / 2 ? 1 : -1, swirl = Math.sin(t * Math.PI) * (jit[i] - .5) * vh * .5;
-      const float = Math.sin(now / 1300 + jit[i] * 9) * 1.3;
-      x = lerp(x, hx[i] + left * mx * 12, t) + swirl * .6; y = lerp(y, hy[i] + left * my * 9 + float, t) + swirl; s = lerp(s, dH, t);
+/* the view of the map: fixed on wide screens, starts close on India on a phone */
+const BX = 1065, BY = 448;
+function camera(e) {
+  const z1 = small ? vw * .97 / 1518 : Math.min(vw * .885 / 1518, vh * .78 / 836), z0 = small ? vw * .0019 : z1;
+  const ex = small ? vw / 2 + (BX - 764) * z1 : vw * .985 - (1523 - BX) * z1, ey = small ? vh * .58 + (BY - 423) * z1 : Math.max(vh * .102 + (BY - 5) * z1, vh * .42 + (BY - 423) * z1);
+  return [z0 * Math.pow(z1 / z0, e), small ? lerp(vw * .5, ex, e) : ex, small ? lerp(vh * .6, ey, e) : ey];
+}
+function countAt(p) { const q = span(p, .15, .58) * 5, i = Math.min(4, q | 0); return [lerp(YEARS[i][1], YEARS[i + 1][1], ease(span(q - i, .4, .95))), q - i > .67 ? i + 1 : i, q / 5]; }
+function drawPhotos(p, now, mx, my) {
+  if (!sheetOn) return paint(0);
+  const [count] = countAt(p - .035), g = ease(span(p, .05, .14)), fly = span(p, .16, .232), m = span(p, .77, .93), [z, bx, by] = camera(ease(span(p, .2, .43)));
+  const hK = (small ? vw * 1.9 : vw * 1.08) / 1280, start = small ? TALL : WIDE, rest = small ? TALL : REST, soft = 26, unit = small ? vh : Math.min(vh, vw * .66), show = HERO + (M - HERO + soft) * span(count, 15, N); let q = 0;
+  for (let i = M - 1; i >= 0; i--) {
+    const hero = i < HERO, wx = WORLD[i * 3] - BX, wy = WORLD[i * 3 + 1] - BY, ws = WORLD[i * 3 + 2] * 2 * z; let x = bx + wx * z - mx * 5, y = by + wy * z - my * 4, s = ws, a = 1;
+    if (hero) {
+      const o = start[i], r = rest[i], b = still ? 1 : out(clamp((now - born - 350 - i * 85) / 800)), e = ease(clamp(fly * 1.5 - i * .035)); if (!b) continue;
+      const bob = still ? 0 : Math.sin(now / 1500 + i * 2.1) * vh * .007, deep = o[2] * 170;
+      const hx = lerp(o[0], r[0], g) * vw - mx * deep, hy = lerp(o[1], r[1], g) * vh - my * deep * .7 + bob, hs = lerp(o[2], r[2], g) * unit * b;
+      x = lerp(hx, x, e); y = lerp(hy, y, e) - Math.sin(e * Math.PI) * vh * .05; s = lerp(hs, ws, e); a = lerp(o[3] * b, 1, g);
+    } else {
+      const e = clamp((show - i) / soft); if (!e) continue;
+      const k = 1 - out(e), d = Math.hypot(wx, wy) || 1, far = vh * (.07 + jit[i] * .09); x += (wx / d + (jit[i] - .5) * .8) * far * k; y += (wy / d - .3) * far * k; s *= .35 + .65 * out(e); a = Math.min(1, e * 1.6);
     }
-    buf[q++] = x * dpr; buf[q++] = y * dpr; buf[q++] = s * dpr; buf[q++] = a; buf[q++] = i < 15 ? 3 : (i * 7) & 3;
+    if (m) {
+      const t = ease(clamp(m * 1.6 - jit[i] * .6)), slot = i < SN, j = (slot ? i : i % SN) * 3, tx = SLOTS[j], ty = SLOTS[j + 1], side = tx < 640 ? 1 : -1;
+      const swirl = Math.sin(t * Math.PI) * (jit[i] - .5) * vh * .4, float = still ? 0 : Math.sin(now / 1300 + tx * .012) * 2.5;
+      x = lerp(x, vw / 2 + (tx - 640) * hK + side * mx * 12, t) + swirl * .6; y = lerp(y, vh * .6 + (ty - 475) * hK + side * my * 9 + float, t) + swirl; s = lerp(s, slot ? SLOTS[j + 2] * 2 * hK : 0, t); if (s < .6) continue;
+    }
+    buf[q++] = x * dpr; buf[q++] = y * dpr; buf[q++] = s * dpr; buf[q++] = a; buf[q++] = i % FACES + 64 * ((i * 7 + (i / FACES | 0)) & 3);
   }
   paint(q / 5);
 }
+const spots = $('#spots'), marks = $$('i', spots), note = $('#note');
+function place() { const [z, bx, by] = camera(1); [[1065, 448], [862, 414], [968, 438]].forEach(([x, y], i) => { marks[i].style.transform = `translate(${bx + (x - BX) * z}px,${by + (y - BY) * z}px)`; }); }
 const open = $('#open'), night = $('#night'), stat = $('#stat'), end = $('#end'), years = $('#years'), bar = $('#bar'), ticks = $$('span', years);
 let shown = -1;
 function crowd(p, now, mx, my) {
-  const o = span(p, .03, .09), n = ease(span(p, .05, .13)), q = span(p, .13, .17), gone = span(p, .72, .77), fin = span(p, .84, .92);
+  const o = span(p, .03, .09), n = ease(span(p, .05, .13)), q = span(p, .13, .17), gone = span(p, .76, .8), fin = span(p, .87, .94);
   open.style.opacity = 1 - o; open.style.transform = `translate3d(0,${-o * 70}px,0)`;
   night.style.transform = `translate3d(0,${(1 - n) * (vh + 16)}px,0)`;
   stat.style.opacity = Math.min(q, 1 - gone); stat.style.transform = `translate3d(0,${(1 - out(q)) * 60 - gone * 50}px,0)`;
@@ -67,7 +102,8 @@ function crowd(p, now, mx, my) {
   const [c, y, k] = countAt(p); bar.style.transform = `scaleX(${k})`;
   if (y !== shown) { shown = y; $('#sYear').textContent = YEARS[y][0]; $('#sMore').textContent = YEARS[y][2]; ticks.forEach((t, i) => t.classList.toggle('on', i === y)); }
   $('#sPeople').textContent = `${Math.round(c).toLocaleString('en-US')}${c >= N ? '+' : ''} people`;
-  drawDots(p, now, mx, my);
+  const lit = span(p, .59, .63) * (1 - span(p, .755, .78)); spots.style.opacity = lit; spots.style.setProperty('--pop', out(lit)); note.style.opacity = Math.max(1 - o, fin); note.classList.toggle('lite', p > .5);
+  drawPhotos(p, now, mx, my);
 }
 
 /* statement darkens word by word */
@@ -90,9 +126,6 @@ $('#list').addEventListener('pointerleave', () => peek.classList.remove('on'));
 
 /* map */
 const land = $('#land'), lx = land.getContext('2d'), map = $('#map'), MW = 896, MH = 744;
-const merc = a => Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360));
-const at = (lat, lon) => [648 + (lon + 17.5) * 4.39 - 640, 554 - 254 * merc(lat) - 95];
-const HOME = at(23.26, 77.41);
 [[23.26, 77.41, 'Bhopal', 'main'], [30.04, 31.24, 'Cairo', 'main left'], [25.2, 55.27, 'UAE', 'main down'], [21.2, 81.4], [9.93, 76.27], [12.3, 76.64], [21.25, 81.63], [21.1, 81.03], [19.2, 72.98], [16.5, 80.65]].forEach(([a, o, n, c], i) => {
   const [x, y] = at(a, o), d = document.createElement('i'); d.className = 'pin ' + (c || ''); d.style.cssText = `left:${x / MW * 100}%;top:${y / MH * 100}%;transition-delay:${.3 + i * .16}s`; if (n) d.innerHTML = `<b>${n}</b>`; map.append(d);
 });
@@ -112,9 +145,9 @@ function measure() {
   vw = document.documentElement.clientWidth; vh = $('.crowd-pin').clientHeight; small = vw <= 760; dpr = Math.min(devicePixelRatio || 1, 2);
   for (const k in secs) { const r = secs[k].getBoundingClientRect(); box[k] = [r.top + scrollY, r.height]; }
   const w = Math.round(vw * dpr), h = Math.round(vh * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  const K = small ? vw * 1.8 : vw; for (let i = 0; i < N; i++) { hx[i] = vw / 2 + (HANDS[i * 2] - 640) / 1280 * K; hy[i] = vh * .6 + (HANDS[i * 2 + 1] - 475) / 1280 * K; }
   const lw = Math.round(map.clientWidth * dpr); if (land.width !== lw) { land.width = lw; land.height = Math.round(lw * MH / MW); if (mapT) drawMap(mapT); }
-  if (still) { drawDots(1, 0, 0, 0); drawMap(1); } dirty = true;
+  place();
+  if (still) { drawPhotos(1, 0, 0, 0); drawMap(1); } dirty = true;
 }
 const prog = k => clamp((scrollY - box[k][0]) / Math.max(1, box[k][1] - innerHeight));
 const near = k => scrollY + innerHeight > box[k][0] - 50 && scrollY < box[k][0] + box[k][1] + 50;
