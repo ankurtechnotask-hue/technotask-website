@@ -68,13 +68,13 @@ function countAt(p) { const q = span(p, .15, .58) * 5, i = Math.min(4, q | 0); r
 function drawPhotos(p, now, mx, my) {
   if (!sheetOn) return paint(0);
   const [count] = countAt(p - .035), g = ease(span(p, .05, .14)), fly = span(p, .16, .232), m = span(p, .77, .93), [z, bx, by] = camera(ease(span(p, .2, .43)));
-  const hK = (small ? vw * 1.9 : vw * 1.08) / 1280, start = small ? TALL : WIDE, rest = small ? TALL : REST, soft = 26, unit = small ? vh : Math.min(vh, vw * .66), show = HERO + (M - HERO + soft) * span(count, 15, N); let q = 0;
+  const hK = (small ? vw * 1.9 : vw * 1.08) / 1280, start = small ? TALL : WIDE, rest = small ? TALL : REST, lift = v => small && vh < 740 ? .36 + (v - .36) * .87 : v, soft = 26, unit = small ? vh : Math.min(vh, vw * .66), show = HERO + (M - HERO + soft) * span(count, 15, N); let q = 0;
   for (let i = M - 1; i >= 0; i--) {
     const hero = i < HERO, wx = WORLD[i * 3] - BX, wy = WORLD[i * 3 + 1] - BY, ws = WORLD[i * 3 + 2] * 2 * z; let x = bx + wx * z - mx * 5, y = by + wy * z - my * 4, s = ws, a = 1;
     if (hero) {
       const o = start[i], r = rest[i], b = still ? 1 : out(clamp((now - born - 350 - i * 85) / 800)), e = ease(clamp(fly * 1.5 - i * .035)); if (!b) continue;
       const bob = still ? 0 : Math.sin(now / 1500 + i * 2.1) * vh * .007, deep = o[2] * 170;
-      const hx = lerp(o[0], r[0], g) * vw - mx * deep, hy = lerp(o[1], r[1], g) * vh - my * deep * .7 + bob, hs = lerp(o[2], r[2], g) * unit * b;
+      const hx = lerp(o[0], r[0], g) * vw - mx * deep, hy = lerp(lift(o[1]), lift(r[1]) + (small && vh < 740 ? .11 : 0), g) * vh - my * deep * .7 + bob, hs = lerp(o[2], r[2], g) * unit * b;
       x = lerp(hx, x, e); y = lerp(hy, y, e) - Math.sin(e * Math.PI) * vh * .05; s = lerp(hs, ws, e); a = lerp(o[3] * b, 1, g);
     } else {
       const e = clamp((show - i) / soft); if (!e) continue;

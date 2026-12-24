@@ -113,6 +113,7 @@ dialog h3{font-size:clamp(34px,4vw,56px);margin-bottom:16px}dialog p{font-size:1
   .contact{grid-template-columns:1fr}footer a{margin:0 20px 0 0}
   .menu{flex-direction:column;align-items:start}dialog[open]{grid-template-columns:1fr}dialog>img{min-height:0;height:34svh;object-position:50% 25%}dialog>div{padding:24px}
 }
+@media(max-width:400px){.nav{gap:5px}.logo{margin-right:auto}.logo img{height:23px}.menu-btn{padding-right:14px;gap:9px}.talk{padding:0 13px;margin-left:0}.pill{font-size:14px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
   .hero{height:100svh}.tunnel{height:auto;margin-top:8px}.tunnel-pin{position:relative;top:0}.layers{height:100svh}.ticker{height:auto}.ticker-pin{position:static;height:auto;padding:16svh var(--gut)}.ticker h2{text-wrap:wrap;font-size:clamp(44px,8vw,120px)}
