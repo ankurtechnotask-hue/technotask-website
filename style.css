@@ -25,8 +25,12 @@ em{font-style:normal}h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:
 .on-dark .menu-btn{background:#fff;color:var(--ink)}.on-dark .menu-btn i{background:var(--ink)}.on-dark .menu-btn i:before,.on-dark .menu-btn i:after{background:#fff}
 .menu{position:fixed;inset:0;z-index:25;background:var(--sage);padding:clamp(110px,18svh,190px) var(--gut) var(--gut);display:flex;justify-content:space-between;align-items:end;gap:30px;animation:drop .7s var(--out)}
 .menu[hidden]{display:none}@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.menu nav{display:grid;align-self:start}.menu nav a{font-size:clamp(44px,min(8vw,13svh),124px);font-weight:500;letter-spacing:-.045em;line-height:1.08;text-decoration:none;transition:opacity .3s}
+.menu nav{display:grid;align-self:start}.menu nav a{font-size:clamp(36px,min(8vw,9.4svh),112px);font-weight:500;letter-spacing:-.045em;line-height:1.08;text-decoration:none;transition:opacity .3s}
 .menu nav:hover a:not(:hover){opacity:.45}.menu-side{display:grid;gap:8px;font-size:17px}
+
+/* full menu */
+.links .on{text-decoration:underline;text-decoration-color:var(--leaf);text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:1080px){.links{display:none}}
 
 /* hero */
 .hero{height:165svh}.hero-pin{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:#c3d5ce}
