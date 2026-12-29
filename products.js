@@ -88,10 +88,10 @@ function hears(p) {
   const bar = (x, y, h, c, a) => { bx.globalAlpha = a; bx.fillStyle = c; bx.beginPath(); bx.roundRect(x - w / 2, y - h / 2, w, h, w / 2); bx.fill(); };
   for (let i = 0; i < 100; i++) {
     const h0 = (.28 + rnd(i) * .72) * H, x = side + st * (i + .5), g = out(clamp(up * 2 - i / 100)), m = MAN.indexOf(i), k = m < 0 ? 0 : span(p, .16 + m * .025, .19 + m * .025); if (i === 66) { redX = x; redH = h0 * 1.12; } if (still || !g) continue;
-    bar(x, y1, h0 * g, '#0f1916', fade * lerp(.13, 1, k)); const s = span(sweep * 1.06 - i / 100, 0, .05), jump = 1 + Math.sin(s * Math.PI) * .35;
-    bar(x, y2, h0 * 1.12 * g * jump, i === 66 && s ? '#c9472c' : s ? [C[0], C[1], '#a3dabf', C[0]][rnd(i + 300) * 4 | 0] : '#0f1916', (i === 66 && s >= 1 ? (go1 ? 0 : 1) : fade) * (s ? 1 : .1));
+    bar(x, y1, h0 * g, (window.DARK ? '#eaf1ed' : '#0f1916'), fade * lerp(.13, 1, k)); const s = span(sweep * 1.06 - i / 100, 0, .05), jump = 1 + Math.sin(s * Math.PI) * .35;
+    bar(x, y2, h0 * 1.12 * g * jump, i === 66 && s ? '#c9472c' : s ? [C[0], C[1], '#a3dabf', C[0]][rnd(i + 300) * 4 | 0] : (window.DARK ? '#eaf1ed' : '#0f1916'), (i === 66 && s >= 1 ? (go1 ? 0 : 1) : fade) * (s ? 1 : .1));
   }
-  if (sweep > 0 && sweep < 1) { bx.globalAlpha = .9; bx.fillStyle = '#0f1916'; bx.fillRect(side + W * sweep * 1.06, y2 - H * .72, 2, H * 1.44); }
+  if (sweep > 0 && sweep < 1) { bx.globalAlpha = .9; bx.fillStyle = (window.DARK ? '#eaf1ed' : '#0f1916'); bx.fillRect(side + W * sweep * 1.06, y2 - H * .72, 2, H * 1.44); }
   const N = 130, pt = i => { const u = i / N, e = clamp(go1 * 1.0), a = line(u); return [lerp(redX, a[0] * vw, e), lerp(y2 + (u - .5) * redH, a[1] * vh, e)]; };
   if (go1) { bx.lineCap = 'round'; bx.globalAlpha = 1; bx.lineWidth = lerp(w, small ? 6 : Math.max(8, vw * .0075), go1); let a = pt(0); for (let i = 1; i <= N; i++) { const b = pt(i), c = mix(RED, mood(i / N), go1); bx.strokeStyle = `rgb(${c})`; bx.beginPath(); bx.moveTo(a[0], a[1]); bx.lineTo(b[0], b[1]); bx.stroke(); a = b; }
     MARK.forEach((u, i) => { const s = still ? 1 : out(span(p, .79 + i * .05, .83 + i * .05)), a = line(u), r = (small ? 9 : Math.max(11, vw * .011)) * s; if (!s) return; bx.beginPath(); bx.arc(a[0] * vw, a[1] * vh, r, 0, 7); bx.fillStyle = '#fff'; bx.fill(); bx.lineWidth = r * .42; bx.strokeStyle = '#0f1916'; bx.stroke(); }); }

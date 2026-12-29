@@ -130,8 +130,9 @@ const land = $('#land'), lx = land.getContext('2d'), map = $('#map'), MW = 896, 
   const [x, y] = at(a, o), d = document.createElement('i'); d.className = 'pin ' + (c || ''); d.style.cssText = `left:${x / MW * 100}%;top:${y / MH * 100}%;transition-delay:${.3 + i * .16}s`; if (n) d.innerHTML = `<b>${n}</b>`; map.append(d);
 });
 let mapT = still ? 1 : 0, mapOn = false;
+addEventListener('themechange', () => { if (mapT) drawMap(mapT); });
 function drawMap(t) {
-  const k = land.width / MW; lx.clearRect(0, 0, land.width, land.height); lx.fillStyle = '#a3c1b3';
+  const k = land.width / MW; lx.clearRect(0, 0, land.width, land.height); lx.fillStyle = window.DARK ? '#48695b' : '#a3c1b3';
   for (let i = 0; i < LAND.length; i += 2) {
     const x = LAND[i], y = LAND[i + 1], e = out(clamp(t * 2.2 - Math.hypot(x - HOME[0], y - HOME[1]) / 700)); if (!e) continue;
     lx.beginPath(); lx.arc(x * k, y * k, 3.3 * k * e, 0, 7); lx.fill();

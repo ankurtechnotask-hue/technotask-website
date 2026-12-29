@@ -71,7 +71,7 @@ function drawWave(p, now, k) {
   for (const l of layout) if (l.f === undefined) {
     const near = 1 - Math.min(1, Math.abs(l.x - ptr.cx) / (vw * .12)), talk = Math.abs(Math.sin(t / 420 + l.j * 1.1)) * .6 + Math.abs(Math.sin(t / 230 + l.j * .53)) * .4, env = Math.sin(Math.PI * (l.j + 2) / (l.n + 3));
     const h = (l.w + vh * (.018 + .15 * env * talk) * (1 + near * .7 * (ptr.on ? 1 : 0))) * out(clamp(born * 2 - l.j / l.n)), i = l.j % 5, u = (l.j / l.n + t * .000045) % 1, a = way(i, u, 0, t);
-    const x = lerp(l.x, a[0], g), y = lerp(cy, a[1], g), hh = lerp(h, 8, g), w = lerp(l.w, 8, g); wx.globalAlpha = g ? lerp(1, Math.min(1, Math.min(u, 1 - u) * 12), g) : 1; wx.fillStyle = g > .3 ? '#fff' : l.j % 3 ? '#0f1916' : '#fff'; wx.beginPath(); wx.roundRect(x - w / 2, y - hh / 2, w, hh, w / 2); wx.fill();
+    const x = lerp(l.x, a[0], g), y = lerp(cy, a[1], g), hh = lerp(h, 8, g), w = lerp(l.w, 8, g); wx.globalAlpha = g ? lerp(1, Math.min(1, Math.min(u, 1 - u) * 12), g) : 1; wx.fillStyle = g > .3 ? '#fff' : l.j % 3 ? (window.DARK ? '#eaf1ed' : '#0f1916') : window.DARK ? '#6dbe74' : '#fff'; wx.beginPath(); wx.roundRect(x - w / 2, y - hh / 2, w, hh, w / 2); wx.fill();
   }
   for (const l of [...layout.filter(l => l.f !== undefined && !l.star), star]) {
     const b = out(clamp(born * 1.7 - l.j * .09)), beat = Math.sin(t / 700 + l.j * 1.25) * .045 + Math.sin(t / 390 + l.j * 2.1) * .02, h0 = Math.max(l.w, (l.h + beat) * vh * (small ? .82 : 1)) * b; if (!b || !sheetOn) continue;
@@ -120,7 +120,7 @@ function drawTiles(p, now) {
     /* each row slides in from the right and closes up, so photos never cross */
     const i = c * rowsN + r, e = still ? 1 : out(clamp(span(p, 0, .7) * 1.75 - c / cols * .6 - [.08, 0, .15][r])), k = m === 'g' ? c / cols * 4 | 0 : m >> 1, l = 1 - e, z = s;
     const gx = side + sx * c + s / 2 + (sx - s) * c / (cols - 1), gy = top + cell * (r + .5), x = gx + l * vw * .7, y = gy + (still ? 0 : Math.sin(now / 1100 + i) * 3 * l) - lift[k] * 7, rot = still ? 0 : Math.sin(now / 1700 + i) * .02 * l;
-    tx.save(); tx.translate(x, y); tx.rotate(rot); tx.globalAlpha = group >= 0 && k !== group ? 1 - .72 * lift[group] : 1; tx.beginPath(); tx.roundRect(-z / 2, -z / 2, z, z, z * .11); tx.fillStyle = '#e6ebe7'; tx.fill();
+    tx.save(); tx.translate(x, y); tx.rotate(rot); tx.globalAlpha = group >= 0 && k !== group ? 1 - .72 * lift[group] : 1; tx.beginPath(); tx.roundRect(-z / 2, -z / 2, z, z, z * .11); tx.fillStyle = window.DARK ? '#1d2c26' : '#e6ebe7'; tx.fill();
     if (m !== 'g' && officeOn) { tx.clip(); tx.drawImage(office, m % 4 * 448, (m >> 2) * 448, 448, 448, -z / 2, -z / 2, z, z); } tx.restore();
   }
 }

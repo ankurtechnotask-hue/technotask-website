@@ -78,7 +78,7 @@ function shelf(p, now) {
   const t = still ? 0 : now / 1000, Y = vh * (small ? .57 : .6), H = vh * (small ? .3 : .38), q = still ? .62 : span(p, .06, .86) * 1.34; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, vw, vh);
   bars.forEach(([x, w], i) => {
     const u = x / vw, e = ease(span(q - u, 0, .34)), v = Math.abs(Math.sin(u * 15 + t * 1.1) * Math.sin(u * 5.3 - t * .7)) * .72 + Math.abs(Math.sin(u * 61 + t * 3.2)) * .2 + .07, h = H * lerp(1, v, e), g = i % 2 ? [95, 181, 148] : [79, 162, 87];
-    cx.fillStyle = `rgb(${[15, 25, 22].map((c, k) => Math.round(lerp(c, g[k], e)))})`; cx.beginPath(); cx.roundRect(x, Y - h / 2, w, h, w / 2 * e); cx.fill();
+    cx.fillStyle = `rgb(${(window.DARK ? [234, 241, 237] : [15, 25, 22]).map((c, k) => Math.round(lerp(c, g[k], e)))})`; cx.beginPath(); cx.roundRect(x, Y - h / 2, w, h, w / 2 * e); cx.fill();
   });
 }
 
