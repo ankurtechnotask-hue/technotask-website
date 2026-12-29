@@ -11,7 +11,7 @@
 <meta property="og:description" content="Customer service, back office and public helplines, run by AI and people in one team.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/Inter-Medium.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/about/faces-ai.webp" as="image">
+<link rel="preload" href="assets/about/faces-global.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="services.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -22,13 +22,13 @@
 <header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="Technotask home"><img src="assets/technotask-logo.webp" alt="Technotask" width="2000" height="419"></a>
   <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
-  <nav class="pill links" aria-label="Main"><a href="about.html">About</a><a href="services.html" class="on" aria-current="page">Services</a><a href="index.html#platform">Products</a><a href="https://technotaskglobal.com/industries.html">Industries</a><a href="https://career.technotaskglobal.com/">Careers</a><a href="https://technotaskglobal.com/blog.html">Blog</a></nav>
+  <nav class="pill links" aria-label="Main"><a href="about.html">About</a><a href="services.html" class="on" aria-current="page">Services</a><a href="products.html">Products</a><a href="industries.html">Industries</a><a href="https://career.technotaskglobal.com/">Careers</a><a href="https://technotaskglobal.com/blog.html">Blog</a></nav>
   <a class="pill talk" href="index.html#contact">Talk to us</a>
 </header>
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Full menu">
-    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="index.html#platform">Products</a><a href="https://technotaskglobal.com/industries.html">Industries</a><a href="https://career.technotaskglobal.com/">Careers</a><a href="https://technotaskglobal.com/blog.html">Blog</a>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="products.html">Products</a><a href="industries.html">Industries</a><a href="https://career.technotaskglobal.com/">Careers</a><a href="https://technotaskglobal.com/blog.html">Blog</a>
   </nav>
   <div class="menu-side">
     <a href="index.html#results">Results</a>
@@ -87,7 +87,7 @@
     <div class="pin">
       <h2>The work behind the work.</h2>
       <canvas id="tiles" aria-hidden="true"></canvas>
-      <ul id="backList"><li><button data-s="backend" aria-haspopup="dialog"><h3>Backend support</h3><p>Orders, data entry, documents and reconciliation.</p></button></li><li><button data-s="catalogue" aria-haspopup="dialog"><h3>Catalogue management</h3><p>Products, prices and stock, right on every platform.</p></button></li><li><button data-s="admin" aria-haspopup="dialog"><h3>Administration</h3><p>HR support, payroll and compliance.</p></button></li><li><button data-s="digital" aria-haspopup="dialog"><h3>Digital solutions</h3><p>IT helpdesk and process automation.</p></button></li></ul>
+      <ul id="backList"><li><button data-s="backend" aria-haspopup="dialog"><h3>Backend support</h3></button></li><li><button data-s="catalogue" aria-haspopup="dialog"><h3>Catalogue management</h3></button></li><li><button data-s="admin" aria-haspopup="dialog"><h3>Administration</h3></button></li><li><button data-s="digital" aria-haspopup="dialog"><h3>Digital solutions</h3></button></li></ul>
     </div>
   </section>
 
@@ -120,7 +120,7 @@
 
 <dialog id="sheet" aria-labelledby="sTitle">
   <button class="close" id="sClose">Close</button>
-  <div class="por" id="sPor" aria-hidden="true"><i class="face"></i></div>
+  <img id="sImg" alt="">
   <div><h3 id="sTitle"></h3><p id="sText"></p><ul id="sFacts"></ul><a class="ask" href="index.html#contact">Talk to us about this</a></div>
 </dialog>
 <script src="services.js"></script>

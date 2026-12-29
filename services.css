@@ -1,6 +1,6 @@
 /* Services page. Shared theme lives in style.css */
 .pin{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden}
-.face{display:block;border-radius:50%;background:var(--leaf) url(assets/about/faces-ai.webp) var(--fx,0) var(--fy,0)/800% 800%}
+.face{display:block;border-radius:50%;background:var(--leaf) url(assets/about/faces-global.webp) var(--fx,0) var(--fy,0)/800% 800%}
 .voice canvas,.city canvas{position:absolute;inset:0;width:100%;height:100%}
 .pin button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
 
@@ -30,7 +30,7 @@
 /* talking to customers */
 .talks{height:430svh;position:relative;background:var(--paper)}.talks .pin{display:grid;grid-template-columns:1fr 27%;align-items:center;gap:4vw;padding:10svh var(--gut) 4svh}
 .talks ul{display:grid;justify-items:start}.talks button{display:flex;align-items:center;gap:2vw;font-size:min(6vw,11.6svh);font-weight:500;letter-spacing:-.05em;line-height:1.16;transition:color .45s;white-space:nowrap}
-.talks button .face{height:.78em;width:1.45em;border-radius:99px;background-size:calc(.98em*8);background-position:var(--ex) var(--ey);transition:clip-path .7s var(--out);clip-path:inset(0 100% 0 0 round 99px)}
+.talks button .face{height:.78em;width:1.45em;border-radius:99px;background-size:cover;background-position:50% 50%;transition:clip-path .7s var(--out);clip-path:inset(0 100% 0 0 round 99px)}
 .js .talks button{color:#0f191652}.talks li.on button,.talks button:focus-visible{color:var(--ink)}.talks li.on .face{clip-path:inset(0 0 0 0 round 99px)}
 .more p{font-size:clamp(18px,1.6vw,28px);font-weight:500;letter-spacing:-.015em;line-height:1.35;text-wrap:pretty}.more.in>*{animation:up .7s var(--out) both}.more.in span{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(26px)}}
 .open-it{display:inline-block;margin-top:22px;font-weight:500;font-size:17px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;cursor:pointer}
@@ -70,7 +70,7 @@
 
 /* service details */
 #sheet .close{z-index:2}
-dialog>.por{padding:0;align-self:stretch;min-height:440px;background:linear-gradient(#bdd1ca,#6dbe74);position:relative;overflow:hidden}.por .face{position:absolute;border-radius:0;background-color:transparent;height:auto;width:118%;left:-9%;bottom:0;aspect-ratio:1}
+dialog>img{background:#dbe3df}
 .ask{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;margin-top:26px}
 
 @media(max-width:760px){
@@ -82,8 +82,11 @@ dialog>.por{padding:0;align-self:stretch;min-height:440px;background:linear-grad
   .back .pin,.team .pin{padding-top:12svh}.back h2,.team h2{font-size:10.5vw;text-align:left}.back ul{grid-template-columns:1fr 1fr;gap:6px 18px}.back button,.team button{min-height:0;padding:12px 0 8px}.back p,.team p{font-size:15px}.back h3,.team ul h3{font-size:18px;margin-bottom:4px}
   .city .pin{padding-top:12svh}.say{max-width:none}.say h2{font-size:10.5vw;margin-bottom:14px}.city button{font-size:22px;line-height:1.7}
   .proof dl{grid-template-columns:1fr;gap:40px}.proof dd[data-n]{font-size:31vw}
-  dialog>.por{min-height:0;height:30svh}.por .face{width:auto;height:110%;left:50%;translate:-50% 0}
 }
 @media(prefers-reduced-motion:reduce){
   .voice,.over,.talks,.hello,.back,.team,.city{height:auto}.pin,.city .pin{position:relative;top:0}.night,.voice h2,.ways{display:none}.js .talks button{color:var(--ink)}.talks .face,.more{display:none!important}.hi{width:auto;white-space:normal;font-size:min(9vw,14svh)}.hello .pin{height:auto;padding:14svh var(--gut) 18svh}
 }
+
+/* back office list under the photo grid */
+.back button{min-height:0;padding:20px 0 10px;flex-direction:row;justify-content:space-between;align-items:baseline}.back button::after{content:"+";font-size:24px;line-height:1;color:var(--soft)}.back h3{margin:0}
+@media(max-width:760px){.back button{padding:14px 0}}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Products | Technotask</title>
+<meta name="description" content="Ringingo, Xeny, Convoze, Justtawk and foHRce: a dialer, an AI voice agent, call analytics, phone answering for small businesses and an HR platform.">
+<meta name="theme-color" content="#BDD1CA">
+<meta property="og:title" content="Five products. Press any key.">
+<meta property="og:description" content="We built them for our own contact centre. Now they can run yours.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/Inter-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/about/faces-global.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="services.css">
+<link rel="stylesheet" href="products.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="Technotask home"><img src="assets/technotask-logo.webp" alt="Technotask" width="2000" height="419"></a>
+  <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+  <nav class="pill links" aria-label="Main"><a href="about.html">About</a><a href="services.html">Services</a><a href="products.html" class="on" aria-current="page">Products</a><a href="industries.html">Industries</a><a href="https://career.technotaskglobal.com/">Careers</a><a href="https://technotaskglobal.com/blog.html">Blog</a></nav>
+  <a class="pill talk" href="index.html#contact">Talk to us</a>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Full menu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="products.html">Products</a><a href="industries.html">Industries</a><a href="https://career.technotaskglobal.com/">Careers</a><a href="https://technotaskglobal.com/blog.html">Blog</a>
+  </nav>
+  <div class="menu-side">
+    <a href="index.html#results">Results</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="https://www.linkedin.com/company/technotaskglobal/">LinkedIn</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="keys" id="keys">
+    <div class="pin">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="first" id="first">
+        <h1><span class="ln"><span>Five products.</span></span><span class="ln"><span><em>Press any key.</em></span></span></h1>
+        <p class="intro">We built them for our own contact centre. Now they can run yours.</p>
+      </div>
+      <nav class="pad" id="pad" aria-label="Products">
+        <a class="key k1" href="#ringingo" data-k="1"><b>1</b><small>Ringingo</small></a><a class="key k2" href="#xeny" data-k="2"><b>2</b><small>Xeny</small></a><a class="key k3" href="#convoze" data-k="3"><b>3</b><small>Convoze</small></a><a class="key k4" href="#justtawk" data-k="4"><b>4</b><small>Justtawk</small></a><a class="key k5" href="#fohrce" data-k="5"><b>5</b><small>foHRce</small></a><i class="key" data-k="6" aria-hidden="true"><b>6</b></i><i class="key" data-k="7" aria-hidden="true"><b>7</b></i><i class="key" data-k="8" aria-hidden="true"><b>8</b></i><i class="key" data-k="9" aria-hidden="true"><b>9</b></i><i class="key" data-k="*" aria-hidden="true"><b>*</b></i><i class="key" data-k="0" aria-hidden="true"><b>0</b></i><i class="key" data-k="#" aria-hidden="true"><b>#</b></i>
+      </nav>
+      <section class="ring" id="ring" aria-labelledby="ringH">
+        <canvas id="dial" aria-hidden="true"></canvas>
+        <div class="ring-top"><h2 id="ringH">Ringingo</h2><p>It dials ahead, skips the calls nobody picks up, and gives your agents the ones that do.</p></div>
+        <dl class="pair"><div><dt>Every channel</dt><dd>Voice, email, chat, WhatsApp and social.</dd></div><div><dt>One record</dt><dd>CRM and recordings in one place.</dd></div></dl>
+      </section>
+    </div>
+  </section>
+
+  <section class="xeny" id="xeny">
+    <div class="pin">
+      <canvas id="orb" aria-hidden="true"></canvas>
+      <div class="loose" id="loose" aria-hidden="true"></div>
+      <h2>Xeny. <span>No menus, just talk.</span></h2>
+      <p class="fact">An AI voice agent in 15+ languages, at any hour.</p>
+      <div class="asks" id="asks" role="group" aria-label="Pick a question"><button data-a="Of course. Is Friday at 4 okay?">I need to move my appointment.</button><button data-a="It left the warehouse this morning. It should reach you tomorrow.">Where is my order?</button><button data-a="Yes. I’m connecting you now, and I’ll pass on what you told me.">Can I speak to a person?</button></div>
+      <p class="reply" id="reply"><span>Of course. Is Friday at 4 okay?</span></p>
+    </div>
+  </section>
+
+  <section class="hears" id="convoze">
+    <div class="pin">
+      <div class="calm" id="calm" aria-hidden="true"></div>
+      <canvas id="bars" aria-hidden="true"></canvas>
+      <h2 id="h1a">Convoze hears every call.</h2>
+      <h2 id="h1b">See where it turned.</h2>
+      <p class="lab" id="labA"><b>Manual checks</b>3 to 5 calls in every 100</p>
+      <p class="lab" id="labB"><b>Convoze</b>All 100, whether a person or AI took the call</p>
+      <ol class="turns" id="turns" aria-label="One call, from start to finish"><li><p>Hi, I’m calling about my refund.</p></li><li><b class="bad">Risk alert</b><p>This is the third time I’ve called.</p></li><li><b class="good">Resolved</b><p>Thank you, that’s all sorted.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="shop" id="justtawk">
+    <div class="pin">
+      <div class="shop-top"><h2>Your shop closes. <span>Your phone doesn’t.</span></h2><p>Real agents answer in your name. No dialer to buy, no CRM to set up, nobody to hire.</p></div>
+      <dl class="pair"><div><dt>Justtawk</dt><dd>For founders, startups and online sellers.</dd></div></dl>
+      <div class="hang" id="hang" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 0 14 60M50 0 86 60"/></svg><div class="sign shut"><b>Closed</b><span>Back at 9 tomorrow</span></div><div class="sign"><b>Open</b><span>24 hours, 7 days</span></div></div>
+    </div>
+  </section>
+
+  <section class="staff" id="fohrce">
+    <div class="pin">
+      <h2>foHRce looks after the people who answer.</h2>
+      <ol class="life" id="life"><li><button>First day</button></li><li><button>Leave</button></li><li><button>Payday</button></li><li><button>Every question</button></li><li><button>Last day</button></li></ol>
+      <p class="fact">An HR platform that follows Indian and UAE labour law.</p>
+      <div class="lan" id="lan"><i></i><i></i><div class="badge" id="badge"><u></u><img src="assets/badge.webp" alt="" width="720" height="720" loading="lazy"><h3 id="bT">First day</h3><p id="bP">Forms and documents, done in one place.</p></div></div>
+    </div>
+  </section>
+
+  <section class="one" id="one">
+    <div class="pin">
+      <h2>Five vendors? <span>Or one team.</span></h2>
+      <div class="cap" id="cap"><i id="capFill" aria-hidden="true"></i><b>Ringingo</b><b>Xeny</b><b>Convoze</b><b>Justtawk</b><b>foHRce</b></div>
+      <ul id="why"><li><h3>One team to call</h3><p>When something breaks, nobody blames another vendor.</p></li><li><h3>Made to change</h3><p>We own every platform, so we can shape it to you.</p></li><li><h3>AI at your pace</h3><p>Start with people. Add AI as the results prove it.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="proof" id="proof">
+    <h2 class="vh">Results</h2>
+    <dl><div><dt>faster response handling</dt><dd data-n="43">43%</dd><dd class="by">Xeny, fashion e-commerce brand</dd></div><div><dt>less manual quality checking</dt><dd data-n="65">65%</dd><dd class="by">Convoze, our own operations</dd></div><div><dt>of conversations audited</dt><dd data-n="100">100%</dd><dd class="by">Convoze, our own operations</dd></div></dl>
+  </section>
+
+  <section class="join" id="join">
+    <div><h2>Hear it on<br>your own calls.</h2><p class="cta"><a href="index.html#contact">Ask for a demo</a></p></div>
+    <footer><span>© 2026 Technotask. Faces are illustrative.</span><span><a href="https://technotaskglobal.com/privacy-policy.html">Privacy policy</a><a href="https://technotaskglobal.com/grievance-redressal-policy.html">Grievance redressal</a></span></footer>
+  </section>
+</main>
+<script src="products.js"></script>
+</body>
+</html>

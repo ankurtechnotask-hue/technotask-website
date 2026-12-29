@@ -23,7 +23,7 @@ const jit = Float32Array.from({ length: M }, Math.random), buf = new Float32Arra
 const RGB = [[109, 190, 116], [95, 181, 148], [190, 235, 215], [234, 235, 227]];
 /* photos are drawn on the graphics card, with a plain canvas as fallback */
 const vec = c => `vec3(${c.map(v => (v / 255).toFixed(3))})`, sheet = new Image(); let sheetOn = false;
-const gl = cv.getContext('webgl', { alpha: true, antialias: false }); let cx, uSize;
+const GO = { alpha: true, antialias: false }, gl2 = cv.getContext('webgl2', GO), gl = gl2 || cv.getContext('webgl', GO); let cx, uSize;
 if (gl) {
   const pr = gl.createProgram(), sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); };
   sh(gl.VERTEX_SHADER, `attribute vec4 a;attribute float k;uniform vec2 u;varying vec4 c;varying float z;varying vec2 cell;
@@ -37,17 +37,17 @@ if (gl) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
 } else cx = cv.getContext('2d');
 sheet.onload = () => {
-  if (gl) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+  if (gl) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); if (gl2) gl.generateMipmap(gl.TEXTURE_2D); else for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); }
   sheetOn = true; if (!still) born = performance.now(); else if (vw) drawPhotos(1, 0, 0, 0);
 };
-sheet.src = 'assets/about/faces-ai.webp';
+sheet.src = 'assets/about/faces-global.webp';
 function paint(n) {
   if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT); if (!n) return; gl.uniform2f(uSize, cv.width, cv.height); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * 5)); gl.drawArrays(gl.POINTS, 0, n); return; }
   cx.clearRect(0, 0, cv.width, cv.height);
   for (let i = 0; i < n * 5; i += 5) {
     const x = buf[i], y = buf[i + 1], s = buf[i + 2], f = buf[i + 4] % 64; if (s < .5) continue;
     cx.save(); cx.globalAlpha = buf[i + 3]; cx.fillStyle = `rgb(${RGB[buf[i + 4] >> 6]})`; cx.beginPath(); cx.arc(x, y, s / 2, 0, 7); cx.fill();
-    if (s > 8) { cx.clip(); cx.drawImage(sheet, f % 8 * 256, (f >> 3) * 256, 256, 256, x - s / 2, y - s / 2, s, s); } cx.restore();
+    if (s > 8) { cx.clip(); cx.drawImage(sheet, f % 8 * 384, (f >> 3) * 384, 384, 384, x - s / 2, y - s / 2, s, s); } cx.restore();
   }
 }
 /* where the 15 photos sit at the start: x, y (share of screen), size (share of height), strength */
@@ -126,7 +126,7 @@ $('#list').addEventListener('pointerleave', () => peek.classList.remove('on'));
 
 /* map */
 const land = $('#land'), lx = land.getContext('2d'), map = $('#map'), MW = 896, MH = 744;
-[[23.26, 77.41, 'Bhopal', 'main'], [30.04, 31.24, 'Cairo', 'main left'], [25.2, 55.27, 'UAE', 'main down'], [21.2, 81.4], [9.93, 76.27], [12.3, 76.64], [21.25, 81.63], [21.1, 81.03], [19.2, 72.98], [16.5, 80.65]].forEach(([a, o, n, c], i) => {
+[[23.26, 77.41, 'India', 'main'], [30.04, 31.24, 'Cairo', 'main left'], [25.2, 55.27, 'UAE', 'main down'], [21.2, 81.4], [9.93, 76.27], [12.3, 76.64], [21.25, 81.63], [21.1, 81.03], [19.2, 72.98], [16.5, 80.65]].forEach(([a, o, n, c], i) => {
   const [x, y] = at(a, o), d = document.createElement('i'); d.className = 'pin ' + (c || ''); d.style.cssText = `left:${x / MW * 100}%;top:${y / MH * 100}%;transition-delay:${.3 + i * .16}s`; if (n) d.innerHTML = `<b>${n}</b>`; map.append(d);
 });
 let mapT = still ? 1 : 0, mapOn = false;

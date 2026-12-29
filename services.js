@@ -13,33 +13,33 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { set
 
 /* portraits: one sheet, 8 by 8 */
 const sheet = new Image(); let sheetOn = false;
-sheet.onload = () => { sheetOn = true; if (still && vw) drawWave(0, 900, 0); }; sheet.src = 'assets/about/faces-ai.webp';
+sheet.onload = () => { sheetOn = true; if (still && vw) drawWave(0, 900, 0); }; sheet.src = 'assets/about/faces-global.webp';
 const portrait = (el, n) => { el.style.setProperty('--fx', n % 8 / 7 * 100 + '%'); el.style.setProperty('--fy', (n >> 3) / 7 * 100 + '%'); };
 $$('[data-f]').forEach(e => portrait(e, +e.dataset.f));
 
-/* every service: portrait, title, short line, facts */
+/* every service: title, short line, facts. Its photo is assets/services/<key>.webp */
 const D = {
-  inbound: [0, 'Inbound support', 'We answer when your customers call, at any hour. AI routing keeps queues short, and a person takes over when the call needs one.', ['Open 24/7', 'Seasonal peaks covered', 'Works with your CRM']],
-  outbound: [18, 'Outbound calls', 'We call your customers for sales, renewals, surveys and payment reminders. Every campaign reports back to you.', ['Sales and lead generation', 'Renewals and follow-ups', 'Feedback and survey calls', 'Payment reminders']],
-  voice: [20, 'Multilingual voice', 'Hindi, Tamil, Bengali, Marathi and more across India. English, Arabic and French beyond it. Agents adapt to the local accent.', ['Indian regional languages', 'International languages', 'One team for many markets']],
-  email: [6, 'Email support', 'Clear written answers with a full record. AI sorts the inbox by urgency, so agents reach the serious ones first.', ['Questions and complaints', 'Ticketing in your helpdesk', 'Records kept for audits']],
-  chat: [22, 'Live chat', 'Quick help on your website, app and social pages. A chatbot is always on, and an agent can join at any point.', ['Always-on chatbot', 'Help before a cart is abandoned', 'Agents can guide customers on screen']],
-  omni: [28, 'Omnichannel', 'Voice, email, chat, WhatsApp and social share one customer history. Nobody has to explain the problem twice.', ['One profile per customer', 'One dashboard for every channel', 'AI routing by urgency and mood']],
-  backend: [16, 'Backend support', 'The steps after the call: orders, payments, records and reports, done accurately every day.', ['Data entry and updates', 'Order and payment processing', 'Document verification', 'Daily and monthly reconciliation']],
-  catalogue: [9, 'Catalogue management', 'We upload products, keep prices and stock current, and keep every platform in step.', ['Uploads to Shopify, Magento, WooCommerce and marketplaces', 'Categories, tags and images', 'Search-friendly descriptions']],
-  admin: [32, 'Administration', 'We run the office work behind your teams, so your managers can stay with customers.', ['HR support and onboarding', 'Payroll', 'Compliance assistance', 'Workforce planning']],
-  digital: [10, 'Digital solutions', 'IT helpdesk and process automation, connected to our own AI products.', ['IT helpdesk', 'Robotic process automation', 'Xeny and Convoze built in']],
-  staff: [21, 'Staff augmentation', 'Trained people who join your team when you need more hands or a special skill.', ['IT, support, HR and compliance', 'Short term, long term or by project', 'Quick start for busy seasons']],
-  field: [33, 'Feet on street', 'Our field teams meet customers in person and report back from a mobile app.', ['KYC and address checks', 'Field collections', 'Surveys and market research', 'Delivery and stock checks']],
-  emergency: [14, 'Emergency helpline', 'One number that connects people to police, fire, ambulance and women’s safety teams.', ['Open 24/7', 'Calls routed by location', 'Female operators on the women’s helpline']],
-  disaster: [11, 'Disaster support helpline', 'Helplines for floods, earthquakes and health emergencies, built to hold up when call volumes jump.', ['Open 24/7', 'Multilingual operators', 'Location tracking']],
-  grievance: [24, 'Citizen grievance redressal', 'Every complaint gets a tracking number, reaches the right department and is followed until it closes.', ['Web, app, phone or in person', 'Automatic escalation when a deadline passes', 'Updates by SMS or email']],
-  feedback: [19, 'Citizen feedback', 'Citizens say how a public service is working, and departments see the answers as they arrive.', ['Automated voice surveys', 'SMS surveys', 'Results by department']],
-  power: [8, 'State electricity boards', 'We help power customers with bills, cuts and new connections.', ['Billing support', 'Outage reports and updates', 'New connections']],
-  advisory: [28, 'Advisory', 'We look at how your contact centre works today and help you improve it.', ['Quality and compliance', 'Hiring and training', 'Workforce planning', 'Daily operations']]
+  inbound: ['Inbound support', 'We answer when your customers call, at any hour. AI routing keeps queues short, and a person takes over when the call needs one.', ['Open 24/7', 'Seasonal peaks covered', 'Works with your CRM']],
+  outbound: ['Outbound calls', 'We call your customers for sales, renewals, surveys and payment reminders. Every campaign reports back to you.', ['Sales and lead generation', 'Renewals and follow-ups', 'Feedback and survey calls', 'Payment reminders']],
+  voice: ['Multilingual voice', 'Hindi, Tamil, Bengali, Marathi and more across India. English, Arabic and French beyond it. Agents adapt to the local accent.', ['Indian regional languages', 'International languages', 'One team for many markets']],
+  email: ['Email support', 'Clear written answers with a full record. AI sorts the inbox by urgency, so agents reach the serious ones first.', ['Questions and complaints', 'Ticketing in your helpdesk', 'Records kept for audits']],
+  chat: ['Live chat', 'Quick help on your website, app and social pages. A chatbot is always on, and an agent can join at any point.', ['Always-on chatbot', 'Help before a cart is abandoned', 'Agents can guide customers on screen']],
+  omni: ['Omnichannel', 'Voice, email, chat, WhatsApp and social share one customer history. Nobody has to explain the problem twice.', ['One profile per customer', 'One dashboard for every channel', 'AI routing by urgency and mood']],
+  backend: ['Backend support', 'The steps after the call: orders, payments, records and reports, done accurately every day.', ['Data entry and updates', 'Order and payment processing', 'Document verification', 'Daily and monthly reconciliation']],
+  catalogue: ['Catalogue management', 'We upload products, keep prices and stock current, and keep every platform in step.', ['Uploads to Shopify, Magento, WooCommerce and marketplaces', 'Categories, tags and images', 'Search-friendly descriptions']],
+  admin: ['Administration', 'We run the office work behind your teams, so your managers can stay with customers.', ['HR support and onboarding', 'Payroll', 'Compliance assistance', 'Workforce planning']],
+  digital: ['Digital solutions', 'IT helpdesk and process automation, connected to our own AI products.', ['IT helpdesk', 'Robotic process automation', 'Xeny and Convoze built in']],
+  staff: ['Staff augmentation', 'Trained people who join your team when you need more hands or a special skill.', ['IT, support, HR and compliance', 'Short term, long term or by project', 'Quick start for busy seasons']],
+  field: ['Feet on street', 'Our field teams meet customers in person and report back from a mobile app.', ['KYC and address checks', 'Field collections', 'Surveys and market research', 'Delivery and stock checks']],
+  emergency: ['Emergency helpline', 'One number that connects people to police, fire, ambulance and women’s safety teams.', ['Open 24/7', 'Calls routed by location', 'Female operators on the women’s helpline']],
+  disaster: ['Disaster support helpline', 'Helplines for floods, earthquakes and health emergencies, built to hold up when call volumes jump.', ['Open 24/7', 'Multilingual operators', 'Location tracking']],
+  grievance: ['Citizen grievance redressal', 'Every complaint gets a tracking number, reaches the right department and is followed until it closes.', ['Web, app, phone or in person', 'Automatic escalation when a deadline passes', 'Updates by SMS or email']],
+  feedback: ['Citizen feedback', 'Citizens say how a public service is working, and departments see the answers as they arrive.', ['Automated voice surveys', 'SMS surveys', 'Results by department']],
+  power: ['State electricity boards', 'We help power customers with bills, cuts and new connections.', ['Billing support', 'Outage reports and updates', 'New connections']],
+  advisory: ['Advisory', 'We look at how your contact centre works today and help you improve it.', ['Quality and compliance', 'Hiring and training', 'Workforce planning', 'Daily operations']]
 };
 const box = $('#sheet');
-function openService(k) { const d = D[k]; portrait($('#sPor .face'), d[0]); $('#sTitle').textContent = d[1]; $('#sText').textContent = d[2]; $('#sFacts').innerHTML = d[3].map(f => `<li>${f}</li>`).join(''); box.showModal(); box.scrollTop = 0; }
+function openService(k) { const d = D[k]; const ph = $('#sImg'); ph.removeAttribute('src'); ph.src = `assets/services/${k}.webp`; $('#sTitle').textContent = d[0]; $('#sText').textContent = d[1]; $('#sFacts').innerHTML = d[2].map(f => `<li>${f}</li>`).join(''); box.showModal(); box.scrollTop = 0; }
 $('#sClose').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) openService(b.dataset.s); });
 
@@ -77,7 +77,7 @@ function drawWave(p, now, k) {
     const b = out(clamp(born * 1.7 - l.j * .09)), beat = Math.sin(t / 700 + l.j * 1.25) * .045 + Math.sin(t / 390 + l.j * 2.1) * .02, h0 = Math.max(l.w, (l.h + beat) * vh * (small ? .82 : 1)) * b; if (!b || !sheetOn) continue;
     const big = small ? 92 : Math.min(vw * .125, vh * .21), s = ease(span(p, .12, .34)); let x = l.x, w = l.w * Math.min(1, b * 1.4), h = Math.max(w, h0), y = cy, a = 1;
     if (l.star) { x = lerp(x, vw * (small ? .84 : .775), s); y = lerp(y, vh * .585, s); w = lerp(w, big, s); h = lerp(h, big, s); } else if (s) { const e = ease(span(p, .1 + l.j * .008, .26 + l.j * .008)); h = lerp(h, w, Math.min(1, e * 2)); x = lerp(x, vw * (small ? .84 : .775), e); y = lerp(y, vh * .585, e); w *= 1 - e * .8; h *= 1 - e * .8; a = 1 - span(e, .75, 1); }
-    if (a <= 0) continue; wx.globalAlpha = a; wx.save(); wx.beginPath(); wx.roundRect(x - w / 2, y - h / 2, w, h, w / 2); wx.fillStyle = l.c; wx.fill(); wx.clip(); const f = lerp(w * 1.3, w * 1.02, l.star ? s : 0); wx.drawImage(sheet, l.f % 8 * 256, (l.f >> 3) * 256, 256, 256, x - f / 2, y + h / 2 - f + w * .01, f, f); wx.restore();
+    if (a <= 0) continue; wx.globalAlpha = a; wx.save(); wx.beginPath(); wx.roundRect(x - w / 2, y - h / 2, w, h, w / 2); wx.fillStyle = l.c; wx.fill(); wx.clip(); const f = lerp(w * 1.3, w * 1.02, l.star ? s : 0); wx.drawImage(sheet, l.f % 8 * 384, (l.f >> 3) * 384, 384, 384, x - f / 2, y + h / 2 - f + w * .01, f, f); wx.restore();
   }
   wx.globalAlpha = 1;
 }
@@ -95,28 +95,33 @@ function over(p) {
 
 /* the list that wakes up */
 const rows = $$('#talkList li'), more = $('#more'); let rowOn = -1, hover = -1, lastRow = -1;
-rows.forEach((r, i) => { const b = $('button', r), f = $('.face', r), n = D[b.dataset.s][0]; f.style.backgroundPosition = `${-(n % 8) * .98 + .235}em ${-(n >> 3) * .98 - .07}em`; f.style.backgroundColor = C[i % 3];
+rows.forEach((r, i) => { const b = $('button', r), f = $('.face', r); f.style.backgroundImage = `url(assets/services/${b.dataset.s}-s.webp)`;
   b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = i; }); b.addEventListener('pointerleave', () => { hover = -1; }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) hover = i; }); b.addEventListener('blur', () => { hover = -1; }); });
 $('.open-it', more).onclick = () => openService($('button', rows[rowOn]).dataset.s);
 function talks(p) {
   const q = Math.min(rows.length - 1, span(p, .04, .96) * rows.length | 0); if (q !== lastRow) { lastRow = q; if (!rows.some(r => r.contains(document.activeElement))) hover = -1; } const i = hover < 0 ? q : hover; if (i === rowOn) return; rowOn = i;
-  rows.forEach((r, j) => r.classList.toggle('on', j === i)); const d = D[$('button', rows[i]).dataset.s]; $('p', more).textContent = d[2]; more.classList.remove('in'); void more.offsetWidth; more.classList.add('in');
+  rows.forEach((r, j) => r.classList.toggle('on', j === i)); const d = D[$('button', rows[i]).dataset.s]; $('p', more).textContent = d[1]; more.classList.remove('in'); void more.offsetWidth; more.classList.add('in');
 }
 
 /* greetings */
 const his = [$('#hi1'), $('#hi2')], words = his.map(h => $$('span', h)); let hw = [0, 0], wp = [[], []];
 function hello(p) { his.forEach((h, r) => { const a = vw * (r ? -.55 : .16), b = vw - hw[r] + vw * (r ? .1 : -.05), x = r ? lerp(b, vw * .08, p) : lerp(a, b, p); h.style.transform = `translate3d(${x}px,0,0)`; words[r].forEach((w, i) => { const c = x + wp[r][i]; w.style.opacity = lerp(1, .2, span(Math.abs(c - vw / 2) / vw, .16, .48)); }); }); }
 
-/* loose tiles lock into a grid */
-const tiles = $('#tiles'), tx = tiles.getContext('2d'), backs = $$('#backList li'); let area = [0, 0], group = -1; const lift = [0, 0, 0, 0], TC = ['#bdd1ca', '#6dbe74', '#0f1916', '#5fb594', '#d3dcd6', '#a3dabf'];
+/* loose photos settle into an open grid: digits are photos, g is a plain tile, dots stay empty */
+const tiles = $('#tiles'), tx = tiles.getContext('2d'), backs = $$('#backList li'); let area = [0, 0], group = -1; const lift = [0, 0, 0, 0], office = new Image(); let officeOn = false;
+const GRID = { 4: ['0.g2', '.5.g', '3g.6'], 8: ['0.g3..g7', '.g2..5.g', '1..g4.6.'], 12: ['0..g.3..g..7', '.g.2...5.g..', '..1..g4..6.g'] };
+office.onload = () => { officeOn = true; if (still && vw) drawTiles(1, 0); }; office.src = 'assets/services-back.webp';
 backs.forEach((b, i) => { b.onpointerenter = e => { if (e.pointerType === 'mouse') group = i; }; b.onpointerleave = () => { group = -1; }; });
 function drawTiles(p, now) {
-  const cols = small ? 8 : 20, rowsN = small ? 5 : 5, side = parseFloat(getComputedStyle(nav).left), w = vw - side * 2, h = area[1] - area[0], cell = Math.min(w / cols, h * .94 / rowsN), sx = small ? cell : w / cols, s = Math.min(sx, cell) * .86, top = area[0] + (h - cell * rowsN) / 2;
+  const side = parseFloat(getComputedStyle(nav).left), w = vw - side * 2, h = area[1] - area[0], cols = small || w / h < 1.6 ? 4 : w / h > 3 ? 12 : 8, map = GRID[cols], rowsN = map.length, sx = w / cols, cell = Math.min(sx, h / rowsN), s = cell * .9, top = area[0] + (h - cell * rowsN) / 2;
   tx.setTransform(dpr, 0, 0, dpr, 0, 0); tx.clearRect(0, 0, vw, vh); lift.forEach((v, i) => { lift[i] += ((i === group ? 1 : 0) - v) * .14; });
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
-    const i = c * rowsN + r, a = rnd(i), b = rnd(i + 200), d = rnd(i + 400), e = still ? 1 : ease(clamp(span(p, .02, .72) * 1.9 - (1 - c / cols) * .62 - a * .28)), k = Math.min(3, c / cols * 4 | 0), l = 1 - e;
-    const gx = side + sx * (c + .5), gy = top + cell * (r + .5), x = lerp(lerp(-.05, .95, b) * vw, gx, e) - l * (1 - span(p, 0, .2)) * vw * .25, y = lerp(area[0] + h * (d * (small ? .9 : 1.05) + (small ? .05 : 0)), gy, e) + Math.sin(now / 1100 + i) * 9 * l - lift[k] * 7, rot = (a - .5) * 5 * l + Math.sin(now / 1700 + i) * .1 * l, z = s * (1 - .25 * l * b);
-    tx.save(); tx.translate(x, y); tx.rotate(rot); tx.globalAlpha = group >= 0 && k !== group ? 1 - .72 * lift[group] : 1; tx.fillStyle = TC[(rnd(i + 90) * 6) | 0]; tx.beginPath(); tx.roundRect(-z / 2, -z / 2, z, z, z * .2); tx.fill(); tx.restore();
+    const m = map[r][c]; if (m === '.') continue;
+    /* each row slides in from the right and closes up, so photos never cross */
+    const i = c * rowsN + r, e = still ? 1 : out(clamp(span(p, 0, .7) * 1.75 - c / cols * .6 - [.08, 0, .15][r])), k = m === 'g' ? c / cols * 4 | 0 : m >> 1, l = 1 - e, z = s;
+    const gx = side + sx * c + s / 2 + (sx - s) * c / (cols - 1), gy = top + cell * (r + .5), x = gx + l * vw * .7, y = gy + (still ? 0 : Math.sin(now / 1100 + i) * 3 * l) - lift[k] * 7, rot = still ? 0 : Math.sin(now / 1700 + i) * .02 * l;
+    tx.save(); tx.translate(x, y); tx.rotate(rot); tx.globalAlpha = group >= 0 && k !== group ? 1 - .72 * lift[group] : 1; tx.beginPath(); tx.roundRect(-z / 2, -z / 2, z, z, z * .11); tx.fillStyle = '#e6ebe7'; tx.fill();
+    if (m !== 'g' && officeOn) { tx.clip(); tx.drawImage(office, m % 4 * 448, (m >> 2) * 448, 448, 448, -z / 2, -z / 2, z, z); } tx.restore();
   }
 }
 
@@ -138,7 +143,7 @@ function drawRings(p, now) {
   const reach = still ? 1 : out(span(p, 0, .8)); rx.strokeStyle = '#6dbe74';
   for (let i = 0; i < 13; i++) { const u = (i / 13 + t) % 1, r = R * 1.25 + u * far; if (u > reach) continue; rx.globalAlpha = Math.pow(1 - u, 2.2) * .85 * Math.min(1, u * 14); rx.lineWidth = 2.4 - u * 1.4; rx.beginPath(); rx.arc(X, Y, r, 0, 7); rx.stroke(); }
   for (let i = 0; i < (small ? 40 : 110); i++) { const a = i * 2.4, d = R * 1.6 + Math.sqrt(rnd(i)) * far * .62, u = (d - R * 1.25) / far; if (u > reach) continue; const wav = Math.pow(Math.max(0, Math.sin((u - t) * 13 * Math.PI * 2)), 6), x = X + Math.cos(a) * d, y = Y + Math.sin(a) * d; if (small ? y < ch * .38 || y > ch * .7 : x < cw * .52) continue; rx.globalAlpha = .28 + .72 * wav; rx.fillStyle = C[i % 4]; rx.beginPath(); rx.arc(x, y, 2 + i % 3 + wav * 3, 0, 7); rx.fill(); }
-  rx.globalAlpha = 1; if (sheetOn) { const f = 14; rx.save(); rx.beginPath(); rx.arc(X, Y, R, 0, 7); rx.fillStyle = C[0]; rx.fill(); rx.clip(); rx.drawImage(sheet, f % 8 * 256, (f >> 3) * 256, 256, 256, X - R, Y - R, R * 2, R * 2); rx.restore(); }
+  rx.globalAlpha = 1; if (sheetOn) { const f = 14; rx.save(); rx.beginPath(); rx.arc(X, Y, R, 0, 7); rx.fillStyle = C[0]; rx.fill(); rx.clip(); rx.drawImage(sheet, f % 8 * 384, (f >> 3) * 384, 384, 384, X - R, Y - R, R * 2, R * 2); rx.restore(); }
   calls.forEach((c, i) => c.classList.toggle('on', still || p > .1 + i * .14));
 }
 
